@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">Sudhir Verma — Editorial Monogram SV</title>
+  <desc>Minimalist architectural monogram plate serving as a refined fallback until a vertical studio portrait is supplied.</desc>
+  <defs>
+    <pattern id="grid-minor" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-major" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="url(#grid-minor)"/>
+      <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#18181B" stroke-opacity="0.075" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Alabaster gallery surface -->
+  <rect width="1600" height="1000" fill="#F5F3EE"/>
+  <rect width="1600" height="1000" fill="url(#grid-major)"/>
+
+  <!-- Outer architectural frame -->
+  <rect x="56" y="56" width="1488" height="888" fill="none" stroke="#18181B" stroke-opacity="0.2" stroke-width="1.2"/>
+  <path d="M 56 80 L 56 56 L 80 56 M 1520 56 L 1544 56 L 1544 80 M 56 920 L 56 944 L 80 944 M 1520 944 L 1544 944 L 1544 920" fill="none" stroke="#18181B" stroke-width="2"/>
+
+  <!-- Top metadata bar -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" fill="#18181B" letter-spacing="2">
+    <text x="88" y="96" opacity="0.72">PLATE 04 · EXECUTIVE MONOGRAM</text>
+    <text x="1512" y="96" text-anchor="end" opacity="0.56">PORTRAIT FALLBACK · 4:5 RATIO GUIDE</text>
+  </g>
+  <line x1="88" y1="116" x2="1512" y2="116" stroke="#18181B" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Centered vertical studio portrait frame guide (4:5 mat) -->
+  <g transform="translate(800, 456)">
+    <!-- Crosshairs -->
+    <line x1="-420" y1="0" x2="420" y2="0" stroke="#18181B" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 6"/>
+    <line x1="0" y1="-300" x2="0" y2="300" stroke="#18181B" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 6"/>
+
+    <!-- Double mat frame (480 x 560) -->
+    <rect x="-240" y="-280" width="480" height="560" fill="#FFFFFF" fill-opacity="0.75" stroke="#18181B" stroke-opacity="0.32" stroke-width="1.4"/>
+    <rect x="-218" y="-258" width="436" height="516" fill="none" stroke="#18181B" stroke-opacity="0.14" stroke-width="1"/>
+
+    <!-- Architectural framing corner ticks on inner mat -->
+    <path d="M -218 -236 L -218 -258 L -196 -258 M 196 -258 L 218 -258 L 218 -236 M -218 236 L -218 258 L -196 258 M 196 258 L 218 258 L 218 236" fill="none" stroke="#18181B" stroke-width="1.6" stroke-opacity="0.55"/>
+
+    <!-- Subtle inscribed circle -->
+    <circle cx="0" cy="-14" r="142" fill="none" stroke="#18181B" stroke-opacity="0.14" stroke-width="1"/>
+
+    <!-- Crisp editorial SV monogram -->
+    <text x="0" y="34" text-anchor="middle" font-family="'Inter Tight', Georgia, serif" font-size="148" font-weight="600" letter-spacing="-8" fill="#18181B">SV</text>
+
+    <!-- Hairline rule & micro signature -->
+    <line x1="-68" y1="78" x2="68" y2="78" stroke="#18181B" stroke-opacity="0.35" stroke-width="1.2"/>
+    <text x="0" y="108" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="3.5" fill="#18181B" opacity="0.65">SUDHIR VERMA</text>
+    <text x="0" y="132" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" letter-spacing="2" fill="#18181B" opacity="0.45">FOUNDER &amp; CEO</text>
+
+    <!-- Venture indicator trio dots (ISOMAX · MB · SIP) -->
+    <circle cx="-18" cy="186" r="3.5" fill="#0D9488"/>
+    <circle cx="0" cy="186" r="3.5" fill="#FF5A0A"/>
+    <circle cx="18" cy="186" r="3.5" fill="#C88A1E"/>
+  </g>
+
+  <!-- Flanking aspect ratio tick notes -->
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#18181B" opacity="0.46" letter-spacing="1.4">
+    <text x="200" y="450">RECOMMENDED</text>
+    <text x="200" y="470">1200 × 1500 PX</text>
+    <text x="200" y="490">NEUTRAL STUDIO</text>
+
+    <text x="1400" y="450" text-anchor="end">CURRENT LIVE</text>
+    <text x="1400" y="470" text-anchor="end">1024 × 682 PX</text>
+    <text x="1400" y="490" text-anchor="end">OFFICE DESK PHOTO</text>
+  </g>
+
+  <!-- Footer caption -->
+  <rect x="88" y="794" width="6" height="96" fill="#18181B"/>
+  <g font-family="'Inter Tight', 'Inter', system-ui, sans-serif" fill="#18181B">
+    <text x="114" y="828" font-size="26" font-weight="600" letter-spacing="-0.4">Vertical Studio Portrait — Slot Reserved</text>
+    <text x="114" y="860" font-family="'Inter', system-ui, sans-serif" font-size="15" opacity="0.68">Using verified office photo (ceo-sudhir-verma.jpg) on landscape frames until vertical headshot is supplied</text>
+    <text x="114" y="886" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" opacity="0.46" letter-spacing="1.6">ARCHITECTURAL PLACEHOLDER · REPLACE WITH VERTICAL STUDIO HEADSHOT</text>
+  </g>
+</svg>

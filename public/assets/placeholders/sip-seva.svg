@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">SIP Foundation — Community Seva &amp; Humanitarian Care</title>
+  <desc>Calm architectural line-art plate representing Science of Inner Peace Foundation free meal drives, medical camps, and youth empowerment in New Delhi.</desc>
+  <defs>
+    <pattern id="grid-minor" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0D2238" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-major" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="url(#grid-minor)"/>
+      <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#0D2238" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Warm ivory sanctuary surface -->
+  <rect width="1600" height="1000" fill="#F7F5F0"/>
+  <rect width="1600" height="1000" fill="url(#grid-major)"/>
+
+  <!-- Frame & corner marks -->
+  <rect x="56" y="56" width="1488" height="888" fill="none" stroke="#0D2238" stroke-opacity="0.2" stroke-width="1.2"/>
+  <path d="M 56 80 L 56 56 L 80 56 M 1520 56 L 1544 56 L 1544 80 M 56 920 L 56 944 L 80 944 M 1520 944 L 1544 944 L 1544 920" fill="none" stroke="#0D2238" stroke-width="2"/>
+
+  <!-- Top metadata bar -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" fill="#0D2238" letter-spacing="2">
+    <text x="88" y="96" opacity="0.72">PLATE 03 · SEVA &amp; HUMANITARIAN CARE</text>
+    <text x="1512" y="96" text-anchor="end" opacity="0.58">NEW DELHI · EST. 2024 · SIP FOUNDATION</text>
+  </g>
+  <line x1="88" y1="116" x2="1512" y2="116" stroke="#0D2238" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Center calm sanctuary arch & concentric ripples -->
+  <g transform="translate(800, 445)">
+    <!-- Subtle concentric circles representing peace ripples -->
+    <circle cx="0" cy="0" r="260" fill="none" stroke="#0D2238" stroke-opacity="0.09" stroke-width="1"/>
+    <circle cx="0" cy="0" r="205" fill="none" stroke="#C88A1E" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <circle cx="0" cy="0" r="150" fill="none" stroke="#0D2238" stroke-opacity="0.16" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="95" fill="#FFFFFF" fill-opacity="0.55" stroke="#0D2238" stroke-opacity="0.24" stroke-width="1.2"/>
+
+    <!-- Minimal geometric sanctuary arch -->
+    <path d="M -290 220 L -290 10 A 290 290 0 0 1 290 10 L 290 220" fill="none" stroke="#0D2238" stroke-opacity="0.2" stroke-width="1.3"/>
+    <line x1="-380" y1="220" x2="380" y2="220" stroke="#0D2238" stroke-opacity="0.28" stroke-width="1.4"/>
+
+    <!-- Quiet flame / inner lamp silhouette -->
+    <path d="M 0 -52 C 20 -26, 26 -2, 0 18 C -26 -2, -20 -26, 0 -52 Z" fill="none" stroke="#C88A1E" stroke-width="2"/>
+    <path d="M 0 -30 C 8 -18, 10 -6, 0 4 C -10 -6, -8 -18, 0 -30 Z" fill="#C88A1E" fill-opacity="0.18" stroke="none"/>
+
+    <!-- Minimalist sharing vessel (bowl of Seva) -->
+    <path d="M -56 26 L 56 26 C 50 58, 28 74, 0 74 C -28 74, -50 58, -56 26 Z" fill="#FFFFFF" fill-opacity="0.85" stroke="#0D2238" stroke-width="1.8"/>
+    <line x1="-32" y1="84" x2="32" y2="84" stroke="#0D2238" stroke-width="1.4" stroke-opacity="0.65"/>
+
+    <!-- Flanking serene botanical arcs (care & renewal) -->
+    <g fill="none" stroke="#0D2238" stroke-opacity="0.45" stroke-width="1.2">
+      <path d="M -185 110 C -145 78, -110 76, -86 92"/>
+      <path d="M -165 88 C -152 62, -124 58, -104 72"/>
+      <path d="M 185 110 C 145 78, 110 76, 86 92"/>
+      <path d="M 165 88 C 152 62, 124 58, 104 72"/>
+    </g>
+  </g>
+
+  <!-- Pillar markers flanking the central arch -->
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#0D2238" letter-spacing="1.6">
+    <line x1="120" y1="360" x2="380" y2="360" stroke="#0D2238" stroke-opacity="0.16"/>
+    <text x="120" y="344" opacity="0.68">01 · FREE MEAL DRIVES</text>
+    <text x="120" y="388" opacity="0.48" font-size="10.5">COMMUNITY SEVA</text>
+
+    <line x1="120" y1="510" x2="380" y2="510" stroke="#0D2238" stroke-opacity="0.16"/>
+    <text x="120" y="494" opacity="0.68">02 · MEDICAL CAMPS</text>
+    <text x="120" y="538" opacity="0.48" font-size="10.5">AFFORDABLE CARE</text>
+
+    <line x1="1220" y1="360" x2="1480" y2="360" stroke="#0D2238" stroke-opacity="0.16"/>
+    <text x="1480" y="344" text-anchor="end" opacity="0.68">03 · INNER SCIENCE</text>
+    <text x="1480" y="388" text-anchor="end" opacity="0.48" font-size="10.5">RATIONAL INQUIRY</text>
+
+    <line x1="1220" y1="510" x2="1480" y2="510" stroke="#0D2238" stroke-opacity="0.16"/>
+    <text x="1480" y="494" text-anchor="end" opacity="0.68">04 · YOUTH MENTORSHIP</text>
+    <text x="1480" y="538" text-anchor="end" opacity="0.48" font-size="10.5">CAREERS &amp; CHARACTER</text>
+  </g>
+
+  <!-- Accent bar -->
+  <rect x="88" y="794" width="6" height="96" fill="#C88A1E"/>
+
+  <!-- Footer caption -->
+  <g font-family="'Inter Tight', 'Inter', system-ui, sans-serif" fill="#0D2238">
+    <text x="114" y="828" font-size="26" font-weight="600" letter-spacing="-0.4">SIP Foundation — Service · Peace · Oneness</text>
+    <text x="114" y="860" font-family="'Inter', system-ui, sans-serif" font-size="15" opacity="0.68">Free meal drives, preventive health camps, and calm inquiry — verified documentation pending</text>
+    <text x="114" y="886" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" opacity="0.48" letter-spacing="1.6">ARCHITECTURAL PLACEHOLDER · REPLACE WITH APPROVED COMMUNITY PHOTOGRAPHY</text>
+  </g>
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#0D2238" text-anchor="end">
+    <text x="1512" y="830" opacity="0.7" letter-spacing="1.5">TRANSPARENCY FIRST</text>
+    <text x="1512" y="856" opacity="0.5" letter-spacing="1.4">NO UNVERIFIED STATS</text>
+    <text x="1512" y="882" opacity="0.5" letter-spacing="1.4">EN | हिं BILINGUAL</text>
+  </g>
+</svg>

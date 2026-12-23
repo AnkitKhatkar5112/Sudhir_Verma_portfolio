@@ -1,0 +1,604 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Sudhir Verma Portfolio — Digitalmakers.nl Exact Responsive Design System
+   Breakpoints: >991px (1440px) | <=991px (834px) | <=767px | <=479px (390px)
+   Primary Type: Poppins | Motion: osmo-ease cubic-bezier(0.625, 0.05, 0, 1)
+   ========================================================================== */
+
+:root {
+  /* Core High-Contrast Monochrome Tokens */
+  --canvas-dark: #000000;
+  --canvas-obsidian: #0a0a0a;
+  --canvas-charcoal: #121215;
+  --canvas-light: #f4f4f4;
+  --canvas-white: #ffffff;
+  --surface-beige: #e5dbc7;
+  --surface-teal: #0f3d4c;
+
+  /* Compatibility tokens for venture subpages & drawers */
+  --bg: #000000;
+  --bg-elevated: #0d0d10;
+  --bg-subtle: #141418;
+  --bg-cinema: #000000;
+
+  --ink: #f4f4f4;
+  --ink-muted: #9e9ea6;
+  --ink-dark: #0a0a0a;
+  --ink-dark-muted: #52525b;
+  --ink-cinema: #f4f4f4;
+  --ink-cinema-muted: #9e9ea6;
+
+  /* Crisp Hairline Borders */
+  --border-dark: #26262b;
+  --border-light: #c5c5c5;
+  --line: #26262b;
+  --line-strong: #3f3f46;
+  --line-cinema: #26262b;
+
+  /* Disciplined Functional Accents */
+  --accent-teal: #0d9488;
+  --accent-teal-deep: #0f3d4c;
+  --accent-live: #5fb875;
+  --accent-milestone: #f94a3a;
+
+  /* Subpage compatibility tokens mapped cleanly */
+  --dm-indigo: #0d9488;
+  --dm-indigo-soft: #5fb875;
+  --dm-yellow: #e5dbc7;
+  --dm-teal: #0d9488;
+  --dm-red: #f94a3a;
+
+  --accent-isomax: #0d9488;
+  --accent-isomax-deep: #0f3d4c;
+  --accent-isomax-alt: #0f3d4c;
+  --accent-isomax-soft: rgba(13, 148, 136, 0.14);
+
+  --accent-mb: #b49c74;
+  --accent-mb-deep: #e5dbc7;
+  --accent-mb-star: #e5dbc7;
+  --accent-mb-soft: rgba(229, 219, 199, 0.14);
+
+  --accent-sip: #e5dbc7;
+  --accent-sip-deep: #121215;
+  --accent-sip-blue: #5fb875;
+  --accent-sip-soft: rgba(229, 219, 199, 0.12);
+
+  /* Official Digitalmakers.nl Motion Curves */
+  --ease-osmo: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-lift: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pill: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-butter: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-dm: cubic-bezier(0.625, 0.05, 0, 1);
+
+  /* Exact Digitalmakers.nl Gutters & Tiered Containers (>991px) */
+  --gutter: 40px;
+  --container-lg: 1368px;
+  --container-md: 1224px;
+  --container-sm: 1008px;
+  --container-max: 1368px;
+
+  /* Exact Digitalmakers.nl Vertical Section Padding (>991px: 128px / 80px) */
+  --section-space: 128px;
+  --section-space-compact: 80px;
+
+  /* Active Font Stacks */
+  --font-display-active: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-sans-active: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono-active: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+/* Tablet (<=991px, anchored to 834px) */
+@media (max-width: 991px) {
+  :root {
+    --gutter: 40px;
+    --container-lg: 100%;
+    --container-md: 90%;
+    --container-sm: 92%;
+    --section-space: 112px;
+    --section-space-compact: 80px;
+  }
+}
+
+/* Mobile Landscape (<=767px) */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    --container-lg: 100%;
+    --container-md: 100%;
+    --container-sm: 100%;
+    --section-space: 96px;
+    --section-space-compact: 56px;
+  }
+}
+
+/* Mobile Portrait (<=479px, anchored to 390px) */
+@media (max-width: 479px) {
+  :root {
+    --gutter: 20px;
+    --section-space: 80px;
+    --section-space-compact: 48px;
+  }
+}
+
+/* Bilingual Devanagari Font Switching */
+html[lang="hi"],
+html[data-lang="hi"] {
+  --font-display-active: var(--font-noto-sans-devanagari), var(--font-poppins), ui-sans-serif, sans-serif;
+  --font-sans-active: var(--font-noto-sans-devanagari), var(--font-poppins), ui-sans-serif, sans-serif;
+}
+
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[data-lang="hi"] h1,
+html[data-lang="hi"] h2,
+html[data-lang="hi"] h3 {
+  letter-spacing: -0.005em !important;
+  line-height: 1.24 !important;
+}
+
+/* Expose Design System to Tailwind v4 */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-cinema: var(--bg-cinema);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-cinema: var(--ink-cinema);
+  --color-ink-cinema-muted: var(--ink-cinema-muted);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-cinema: var(--line-cinema);
+
+  --color-dm-indigo: var(--dm-indigo);
+  --color-dm-indigo-soft: var(--dm-indigo-soft);
+  --color-dm-yellow: var(--dm-yellow);
+  --color-dm-teal: var(--dm-teal);
+  --color-dm-red: var(--dm-red);
+
+  --color-accent-isomax: var(--accent-isomax);
+  --color-accent-isomax-deep: var(--accent-isomax-deep);
+  --color-accent-isomax-alt: var(--accent-isomax-alt);
+  --color-accent-isomax-soft: var(--accent-isomax-soft);
+
+  --color-accent-mb: var(--accent-mb);
+  --color-accent-mb-deep: var(--accent-mb-deep);
+  --color-accent-mb-star: var(--accent-mb-star);
+  --color-accent-mb-soft: var(--accent-mb-soft);
+
+  --color-accent-sip: var(--accent-sip);
+  --color-accent-sip-deep: var(--accent-sip-deep);
+  --color-accent-sip-blue: var(--accent-sip-blue);
+  --color-accent-sip-soft: var(--accent-sip-soft);
+
+  --font-display: var(--font-display-active);
+  --font-sans: var(--font-sans-active);
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-script: var(--font-script), cursive;
+  --font-serif-accent: var(--font-poppins), ui-sans-serif, sans-serif;
+
+  --ease-osmo: var(--ease-osmo);
+  --ease-lift: var(--ease-lift);
+  --ease-butter: var(--ease-osmo);
+  --ease-dm: var(--ease-osmo);
+}
+
+/* ==========================================================================
+   Base Document Styles
+   ========================================================================== */
+
+html {
+  background-color: #000000;
+  color: #f4f4f4;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #000000;
+  color: #f4f4f4;
+  font-family: var(--font-sans-active);
+  font-size: 16px;
+  line-height: 1.66;
+  font-weight: 400;
+  overflow-x: clip;
+}
+
+/* Lenis smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background-color: #0d9488;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Tiered Centered Container System (Exact digitalmakers.nl widths)
+   ========================================================================== */
+
+.container-fluid,
+.container-lg {
+  width: 100%;
+  max-width: calc(var(--container-lg) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container-md {
+  width: 100%;
+  max-width: calc(var(--container-md) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container-sm {
+  width: 100%;
+  max-width: calc(var(--container-sm) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-pad {
+  padding-block: var(--section-space);
+}
+
+.section-pad-compact {
+  padding-block: var(--section-space-compact);
+}
+
+/* ==========================================================================
+   Exact Digitalmakers.nl Fluid Typography Scale (Poppins weight 400)
+   ========================================================================== */
+
+.dm-display-xl {
+  font-family: var(--font-display-active);
+  font-size: clamp(3.25rem, 9.45vw, 136px);
+  line-height: 1.0;
+  letter-spacing: -0.0295em;
+  font-weight: 400;
+}
+
+.dm-hero-marquee {
+  font-family: var(--font-display-active);
+  font-size: clamp(3.6rem, 9.6vw, 138.24px);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  font-weight: 400;
+}
+
+.dm-sub-display {
+  font-family: var(--font-display-active);
+  font-size: clamp(2.1rem, 5.55vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.03125em;
+  font-weight: 400;
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .dm-sub-display {
+    font-size: clamp(2.6rem, 8.2vw, 68px);
+  }
+}
+
+.dm-footer-h2 {
+  font-family: var(--font-display-active);
+  font-size: clamp(2.5rem, 5.55vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.03125em;
+  font-weight: 400;
+}
+
+.dm-card-title {
+  font-family: var(--font-display-active);
+  font-size: clamp(1.5rem, 2.75vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.dm-pull-quote {
+  font-family: var(--font-display-active);
+  font-size: clamp(1.25rem, 2.35vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.dm-micro-label {
+  font-family: var(--font-mono-active);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dm-script-accent {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(22px, 1.9vw, 28px);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Dot-Grid Preloader Pattern
+   ========================================================================== */
+
+.dm-dot-grid {
+  background-color: #0a0a0a;
+  background-image: radial-gradient(circle, #1f1f1f 1px, transparent 1.3px);
+  background-size: 24px 24px;
+}
+
+/* ==========================================================================
+   Per-Character Stagger Hover ([data-button-animate-chars])
+   ========================================================================== */
+
+[data-button-animate-chars] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+[data-button-animate-chars] .btn-char-clip {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+[data-button-animate-chars] .btn-char {
+  display: inline-block;
+  text-shadow: 0 1.35em 0 currentColor;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.62s var(--ease-osmo);
+  will-change: transform;
+}
+
+[data-button-animate-chars]:hover .btn-char,
+[data-button-animate-chars]:focus-visible .btn-char {
+  transform: translate3d(0, -1.35em, 0);
+}
+
+[data-button-animate-chars] .btn-word-roll {
+  display: inline-block;
+  text-shadow: 0 1.6em 0 currentColor;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.62s var(--ease-osmo);
+}
+
+[data-button-animate-chars]:hover .btn-word-roll,
+[data-button-animate-chars]:focus-visible .btn-word-roll {
+  transform: translate3d(0, -1.6em, 0);
+}
+
+/* ==========================================================================
+   Pure CSS Infinite Institutional Marquee
+   ========================================================================== */
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.dm-logo-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.dm-logo-marquee-wrap:hover .dm-logo-marquee {
+  animation-play-state: paused;
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Frosted & Progressive Mask Blurs
+   ========================================================================== */
+
+.dm-frost-dark {
+  background-color: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+
+.dm-progressive-blur-right {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  mask-image: linear-gradient(to left, black 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, black 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Footer Asymmetric 1:2 Grid (0.5fr / 1fr on >767px, stacked <=767px)
+   ========================================================================== */
+
+.dm-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+@media (min-width: 992px) {
+  .dm-footer-grid {
+    grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
+    gap: 80px;
+  }
+}
+
+.dm-footer-pad {
+  padding-block: 80px;
+}
+
+@media (max-width: 767px) {
+  .dm-footer-pad {
+    padding-block: 52px;
+  }
+}
+
+@media (max-width: 479px) {
+  .dm-footer-pad {
+    padding-block: 48px;
+  }
+}
+
+/* ==========================================================================
+   Compatibility helpers for venture subpages
+   ========================================================================== */
+
+.surface-cinema {
+  background-color: #000000;
+  color: #f4f4f4;
+}
+
+.glass-pill {
+  background-color: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid #26262b;
+}
+
+.dm-pill {
+  border-radius: 9999px;
+  border: 1px solid #26262b;
+}
+
+.dm-card {
+  border-radius: 20px;
+  border: 1px solid #1e1e22;
+  background-color: #0d0d10;
+}
+
+.hairline {
+  border: 1px solid var(--line);
+}
+.hairline-t {
+  border-top: 1px solid var(--line);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--line);
+}
+.hairline-l {
+  border-left: 1px solid var(--line);
+}
+.hairline-r {
+  border-right: 1px solid var(--line);
+}
+.hairline-x {
+  border-inline: 1px solid var(--line);
+}
+.hairline-y {
+  border-block: 1px solid var(--line);
+}
+.hairline-strong {
+  border: 1px solid var(--line-strong);
+}
+.hairline-cinema {
+  border: 1px solid #26262b;
+}
+.hairline-cinema-t {
+  border-top: 1px solid #26262b;
+}
+.hairline-cinema-b {
+  border-bottom: 1px solid #26262b;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.text-hero {
+  font-family: var(--font-display-active);
+  font-size: clamp(2.5rem, 6.8vw, 6rem);
+  line-height: 1.0;
+  letter-spacing: -0.032em;
+  font-weight: 400;
+}
+
+.text-display {
+  font-family: var(--font-display-active);
+  font-size: clamp(2rem, 4.6vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+
+.text-heading {
+  font-family: var(--font-display-active);
+  font-size: clamp(1.4rem, 2.8vw, 2.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Reduced Motion Safety
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .dm-logo-marquee,
+  .animate-marquee-left {
+    animation: none !important;
+    transform: none !important;
+  }
+}

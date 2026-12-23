@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">International Congress &amp; Leadership Forums</title>
+  <desc>Architectural wireframe motif representing EANM 2026 Vienna, AOCNMB Chennai, SNMI Northern Chapter, and CNBC-TV18 HealthX leadership engagements.</desc>
+  <defs>
+    <pattern id="grid-minor" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0B1D31" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-major" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="url(#grid-minor)"/>
+      <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#0B1D31" stroke-opacity="0.085" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#F4F6F7"/>
+  <rect width="1600" height="1000" fill="url(#grid-major)"/>
+
+  <!-- Frame & crop marks -->
+  <rect x="56" y="56" width="1488" height="888" fill="none" stroke="#0B1D31" stroke-opacity="0.22" stroke-width="1.2"/>
+  <path d="M 56 80 L 56 56 L 80 56 M 1520 56 L 1544 56 L 1544 80 M 56 920 L 56 944 L 80 944 M 1520 944 L 1544 944 L 1544 920" fill="none" stroke="#0B1D31" stroke-width="2"/>
+
+  <!-- Top metadata bar -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" fill="#0B1D31" letter-spacing="2">
+    <text x="88" y="96" opacity="0.72">PLATE 02 · CONGRESS &amp; CONVENING</text>
+    <text x="1512" y="96" text-anchor="end" opacity="0.58">VIENNA · BERLIN · NEW DELHI · CHENNAI</text>
+  </g>
+  <line x1="88" y1="116" x2="1512" y2="116" stroke="#0B1D31" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Global meridian wireframe sphere (Left) -->
+  <g transform="translate(470, 445)" stroke="#0B1D31" fill="none">
+    <circle cx="0" cy="0" r="210" stroke-width="1.6" stroke-opacity="0.75"/>
+    <ellipse cx="0" cy="0" rx="145" ry="210" stroke-width="1.1" stroke-opacity="0.38"/>
+    <ellipse cx="0" cy="0" rx="74" ry="210" stroke-width="1.1" stroke-opacity="0.38"/>
+    <line x1="0" y1="-210" x2="0" y2="210" stroke-width="1" stroke-opacity="0.3"/>
+    <!-- Latitudes -->
+    <line x1="-210" y1="0" x2="210" y2="0" stroke-width="1.1" stroke-opacity="0.4"/>
+    <ellipse cx="0" cy="-78" rx="194" ry="28" stroke-width="1" stroke-opacity="0.28"/>
+    <ellipse cx="0" cy="78" rx="194" ry="28" stroke-width="1" stroke-opacity="0.28"/>
+    <ellipse cx="0" cy="-148" rx="148" ry="18" stroke-width="0.9" stroke-opacity="0.22"/>
+    <ellipse cx="0" cy="148" rx="148" ry="18" stroke-width="0.9" stroke-opacity="0.22"/>
+    <!-- City connecting arcs (Vienna -> Berlin -> Delhi -> Chennai) -->
+    <path d="M -52 -118 Q 25 -150, 96 -74" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M 96 -74 Q 108 -18, 92 22" stroke="#0D9488" stroke-width="1.8"/>
+    <path d="M -52 -118 Q -30 -142, -16 -136" stroke="#0D9488" stroke-width="1.6"/>
+    <!-- Node pins -->
+    <circle cx="-52" cy="-118" r="5" fill="#0D9488" stroke="#F4F6F7" stroke-width="2"/>
+    <circle cx="-16" cy="-136" r="4" fill="#0B1D31" stroke="#F4F6F7" stroke-width="1.5"/>
+    <circle cx="96" cy="-74" r="5" fill="#0D9488" stroke="#F4F6F7" stroke-width="2"/>
+    <circle cx="92" cy="22" r="4" fill="#0B1D31" stroke="#F4F6F7" stroke-width="1.5"/>
+    <!-- Pin labels -->
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#0B1D31" stroke="none" letter-spacing="1.2">
+      <text x="-66" y="-128" text-anchor="end" opacity="0.8">VIE</text>
+      <text x="-8" y="-146" opacity="0.72">BER</text>
+      <text x="108" y="-76" opacity="0.8">DEL</text>
+      <text x="104" y="26" opacity="0.72">MAA</text>
+    </g>
+    <!-- Outer orbital ring -->
+    <circle cx="0" cy="0" r="246" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 7"/>
+  </g>
+
+  <!-- Right side: Architectural Amphitheater & Booth Pavilion Plan -->
+  <g transform="translate(860, 225)" stroke="#0B1D31" fill="none">
+    <!-- Pavilion outer footprint -->
+    <rect x="0" y="0" width="580" height="430" fill="#FFFFFF" fill-opacity="0.65" stroke-width="1.5"/>
+    <!-- Top amphitheater acoustic arcs -->
+    <g stroke-opacity="0.32" stroke-width="1.2">
+      <path d="M 110 205 A 180 180 0 0 1 470 205"/>
+      <path d="M 150 205 A 140 140 0 0 1 430 205"/>
+      <path d="M 190 205 A 100 100 0 0 1 390 205"/>
+      <path d="M 230 205 A 60 60 0 0 1 350 205"/>
+    </g>
+    <!-- Radial aisle ticks -->
+    <g stroke-opacity="0.18" stroke-width="1">
+      <line x1="290" y1="205" x2="110" y2="95"/>
+      <line x1="290" y1="205" x2="205" y2="25"/>
+      <line x1="290" y1="205" x2="290" y2="12"/>
+      <line x1="290" y1="205" x2="375" y2="25"/>
+      <line x1="290" y1="205" x2="470" y2="95"/>
+    </g>
+    <!-- Keynote lectern focal point -->
+    <rect x="266" y="196" width="48" height="18" fill="#0D9488" fill-opacity="0.18" stroke="#0D9488" stroke-width="1.6"/>
+    <line x1="40" y1="238" x2="540" y2="238" stroke-opacity="0.22"/>
+
+    <!-- Exhibition Hall Booth Grid -->
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#0B1D31" stroke-width="1.1">
+      <rect x="44" y="272" width="110" height="110" fill="#F4F6F7" stroke-opacity="0.35"/>
+      <text x="99" y="332" text-anchor="middle" stroke="none" opacity="0.4">HALL A</text>
+
+      <rect x="174" y="272" width="122" height="110" fill="#0D9488" fill-opacity="0.1" stroke="#0D9488" stroke-width="1.8"/>
+      <text x="235" y="324" text-anchor="middle" stroke="none" fill="#0D9488" font-weight="600" letter-spacing="1.2">BOOTH 305</text>
+      <text x="235" y="342" text-anchor="middle" stroke="none" opacity="0.68" font-size="9.5">EANM 2026</text>
+
+      <rect x="316" y="272" width="104" height="110" fill="#FFFFFF" stroke-opacity="0.45"/>
+      <text x="368" y="324" text-anchor="middle" stroke="none" opacity="0.7" letter-spacing="1">BOOTH P19</text>
+      <text x="368" y="342" text-anchor="middle" stroke="none" opacity="0.5" font-size="9.5">AOCNMB 2025</text>
+
+      <rect x="440" y="272" width="96" height="110" fill="#F4F6F7" stroke-opacity="0.35"/>
+      <text x="488" y="332" text-anchor="middle" stroke="none" opacity="0.4">FORUM</text>
+    </g>
+
+    <text x="0" y="458" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#0B1D31" stroke="none" letter-spacing="1.5" opacity="0.58">FIG. C — EXHIBITION &amp; PLENARY FLOORPLAN</text>
+  </g>
+
+  <!-- Accent bar -->
+  <rect x="88" y="794" width="6" height="96" fill="#0D9488"/>
+
+  <!-- Footer caption -->
+  <g font-family="'Inter Tight', 'Inter', system-ui, sans-serif" fill="#0B1D31">
+    <text x="114" y="828" font-size="26" font-weight="600" letter-spacing="-0.4">Global Congresses &amp; Clinical Leadership</text>
+    <text x="114" y="860" font-family="'Inter', system-ui, sans-serif" font-size="15" opacity="0.68">EANM 2026 Vienna · SNMI Northern Chapter 2026 · AOCNMB 2025 Chennai · CNBC-TV18 #HealthX</text>
+    <text x="114" y="886" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" opacity="0.48" letter-spacing="1.6">ARCHITECTURAL PLACEHOLDER · REPLACE WITH APPROVED EVENT PHOTOGRAPHY</text>
+  </g>
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#0B1D31" text-anchor="end">
+    <text x="1512" y="830" opacity="0.7" letter-spacing="1.5">2025 — 2026</text>
+    <text x="1512" y="856" opacity="0.5" letter-spacing="1.4">NUCLEAR MEDICINE</text>
+    <text x="1512" y="882" opacity="0.5" letter-spacing="1.4">KEYNOTE &amp; BOOTH</text>
+  </g>
+</svg>

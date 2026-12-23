@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="title desc">
+  <title id="title">ISOMAX Masterbatches — Bhiwadi Twin-Screw Extrusion Facility</title>
+  <desc>Architectural line-art schematic plate representing twin-screw polymer compounding and granulation at Khushkhera, Bhiwadi Units I and II.</desc>
+  <defs>
+    <pattern id="grid-minor" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1C0522" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-major" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="url(#grid-minor)"/>
+      <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#1C0522" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base drafting surface -->
+  <rect width="1600" height="1000" fill="#F6F5F2"/>
+  <rect width="1600" height="1000" fill="url(#grid-major)"/>
+
+  <!-- Outer architectural frame & crop marks -->
+  <rect x="56" y="56" width="1488" height="888" fill="none" stroke="#1C0522" stroke-opacity="0.22" stroke-width="1.2"/>
+  <path d="M 56 80 L 56 56 L 80 56 M 1520 56 L 1544 56 L 1544 80 M 56 920 L 56 944 L 80 944 M 1520 944 L 1544 944 L 1544 920" fill="none" stroke="#1C0522" stroke-width="2"/>
+
+  <!-- Top metadata bar -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="13" fill="#1C0522" letter-spacing="2">
+    <text x="88" y="96" opacity="0.72">PLATE 01 · INDUSTRIAL ARCHITECTURE</text>
+    <text x="1512" y="96" text-anchor="end" opacity="0.58">28.18° N · 76.84° E · BHIWADI, RJ</text>
+  </g>
+  <line x1="88" y1="116" x2="1512" y2="116" stroke="#1C0522" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Ground datum line -->
+  <line x1="120" y1="680" x2="1480" y2="680" stroke="#1C0522" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="120" y1="688" x2="1480" y2="688" stroke="#1C0522" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <!-- Gravimetric feed hopper (Left) -->
+  <g stroke="#1C0522" fill="none" stroke-width="1.6">
+    <rect x="190" y="250" width="160" height="44" fill="#FFFFFF" fill-opacity="0.65"/>
+    <path d="M 190 294 L 350 294 L 302 426 L 238 426 Z" fill="#FFFFFF" fill-opacity="0.55"/>
+    <rect x="242" y="426" width="56" height="48" fill="#FFFFFF" fill-opacity="0.7"/>
+    <!-- Raw pigment / polymer dosing ticks -->
+    <line x1="218" y1="272" x2="322" y2="272" stroke-opacity="0.3"/>
+    <line x1="230" y1="340" x2="310" y2="340" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+    <line x1="240" y1="378" x2="300" y2="378" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+    <!-- Side feeder auxiliary -->
+    <rect x="380" y="346" width="84" height="58" fill="#FFFFFF" fill-opacity="0.5"/>
+    <path d="M 380 404 L 464 404 L 440 474 L 404 474 Z" fill="#FFFFFF" fill-opacity="0.4"/>
+  </g>
+
+  <!-- Main Twin-Screw Extruder Barrel & Thermal Zones -->
+  <g stroke="#1C0522" fill="none">
+    <!-- Base pedestal -->
+    <rect x="170" y="610" width="170" height="70" stroke-width="1.6" fill="#FFFFFF" fill-opacity="0.6"/>
+    <rect x="340" y="590" width="560" height="90" stroke-width="1.6" fill="#FFFFFF" fill-opacity="0.55"/>
+    <line x1="480" y1="590" x2="480" y2="680" stroke-opacity="0.25"/>
+    <line x1="620" y1="590" x2="620" y2="680" stroke-opacity="0.25"/>
+    <line x1="760" y1="590" x2="760" y2="680" stroke-opacity="0.25"/>
+
+    <!-- Drive motor & gearbox -->
+    <rect x="150" y="492" width="140" height="118" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.72"/>
+    <line x1="168" y1="510" x2="272" y2="510" stroke-opacity="0.35"/>
+    <line x1="168" y1="528" x2="272" y2="528" stroke-opacity="0.35"/>
+    <line x1="168" y1="546" x2="272" y2="546" stroke-opacity="0.35"/>
+    <line x1="168" y1="564" x2="272" y2="564" stroke-opacity="0.35"/>
+    <line x1="168" y1="582" x2="272" y2="582" stroke-opacity="0.35"/>
+
+    <!-- Barrel housing (6 heating zones) -->
+    <rect x="290" y="474" width="600" height="116" stroke-width="2" fill="#FFFFFF" fill-opacity="0.82"/>
+    <!-- Zone dividers -->
+    <g stroke-width="1.2" stroke-opacity="0.45">
+      <line x1="390" y1="474" x2="390" y2="590"/>
+      <line x1="490" y1="474" x2="490" y2="590"/>
+      <line x1="590" y1="474" x2="590" y2="590"/>
+      <line x1="690" y1="474" x2="690" y2="590"/>
+      <line x1="790" y1="474" x2="790" y2="590"/>
+    </g>
+
+    <!-- Internal twin-screw helical line art -->
+    <g stroke="#FF5A0A" stroke-width="1.6" fill="none">
+      <path d="M 304 516 Q 320 498, 336 516 T 368 516 T 400 516 T 432 516 T 464 516 T 496 516 T 528 516 T 560 516 T 592 516 T 624 516 T 656 516 T 688 516 T 720 516 T 752 516 T 784 516 T 816 516 T 848 516 T 880 516"/>
+      <path d="M 304 548 Q 320 566, 336 548 T 368 548 T 400 548 T 432 548 T 464 548 T 496 548 T 528 548 T 560 548 T 592 548 T 624 548 T 656 548 T 688 548 T 720 548 T 752 548 T 784 548 T 816 548 T 848 548 T 880 548" stroke-opacity="0.65"/>
+    </g>
+
+    <!-- Extrusion Die Head -->
+    <path d="M 890 486 L 944 504 L 944 560 L 890 578 Z" stroke-width="1.8" fill="#FFFFFF" fill-opacity="0.85"/>
+    <line x1="944" y1="532" x2="968" y2="532" stroke="#FF5A0A" stroke-width="2"/>
+  </g>
+
+  <!-- Cooling Strand Bath -->
+  <g stroke="#1C0522" fill="none" stroke-width="1.6">
+    <rect x="976" y="544" width="210" height="72" fill="#FFFFFF" fill-opacity="0.6"/>
+    <line x1="984" y1="572" x2="1178" y2="572" stroke-opacity="0.28" stroke-dasharray="8 6"/>
+    <line x1="1008" y1="616" x2="1008" y2="680"/>
+    <line x1="1154" y1="616" x2="1154" y2="680"/>
+    <!-- Polymer strands curving through bath -->
+    <path d="M 944 518 C 974 518, 976 584, 1020 584 L 1140 584 C 1178 584, 1184 522, 1218 522" stroke="#FF5A0A" stroke-width="1.4"/>
+    <path d="M 944 532 C 968 532, 972 592, 1020 592 L 1140 592 C 1184 592, 1190 532, 1218 532" stroke="#1C0522" stroke-opacity="0.55" stroke-width="1.1"/>
+    <path d="M 944 546 C 962 546, 968 600, 1020 600 L 1140 600 C 1190 600, 1196 542, 1218 542" stroke="#1C0522" stroke-opacity="0.35" stroke-width="1.1"/>
+  </g>
+
+  <!-- Pelletizer & Granule Collection Silo -->
+  <g stroke="#1C0522" fill="none" stroke-width="1.6">
+    <rect x="1218" y="486" width="110" height="194" fill="#FFFFFF" fill-opacity="0.72"/>
+    <circle cx="1273" cy="536" r="24"/>
+    <circle cx="1273" cy="536" r="8" stroke="#FF5A0A" stroke-width="1.6"/>
+    <!-- Geometric blade ticks -->
+    <path d="M 1273 512 L 1273 522 M 1273 550 L 1273 560 M 1249 536 L 1259 536 M 1287 536 L 1297 536" stroke-width="1.4"/>
+    <!-- Output chute -->
+    <path d="M 1328 604 L 1378 630 L 1378 680 L 1328 680 Z" fill="#FFFFFF" fill-opacity="0.6"/>
+    <!-- Minimalist granule dot matrix -->
+    <g fill="#1C0522" fill-opacity="0.7" stroke="none">
+      <circle cx="1396" cy="642" r="2.2"/><circle cx="1408" cy="648" r="2.2"/><circle cx="1420" cy="642" r="2.2"/>
+      <circle cx="1394" cy="656" r="2.2"/><circle cx="1406" cy="662" r="2.2"/><circle cx="1418" cy="656" r="2.2"/><circle cx="1430" cy="662" r="2.2"/>
+      <circle cx="1392" cy="670" r="2.2"/><circle cx="1404" cy="670" r="2.2"/><circle cx="1416" cy="670" r="2.2"/><circle cx="1428" cy="670" r="2.2"/><circle cx="1440" cy="670" r="2.2"/>
+    </g>
+    <circle cx="1414" cy="632" r="3" fill="#FF5A0A" stroke="none"/>
+  </g>
+
+  <!-- Overhead cross-section: Die-face concentric geometry -->
+  <g transform="translate(1310, 290)" stroke="#1C0522" fill="none">
+    <circle cx="0" cy="0" r="88" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 5"/>
+    <circle cx="0" cy="0" r="64" stroke-width="1.3" stroke-opacity="0.45"/>
+    <circle cx="0" cy="0" r="36" stroke="#FF5A0A" stroke-width="1.5"/>
+    <line x1="-102" y1="0" x2="102" y2="0" stroke-opacity="0.2"/>
+    <line x1="0" y1="-102" x2="0" y2="102" stroke-opacity="0.2"/>
+    <!-- 8 die holes -->
+    <g fill="#FFFFFF" stroke="#1C0522" stroke-width="1.2">
+      <circle cx="0" cy="-36" r="4"/><circle cx="25.5" cy="-25.5" r="4"/>
+      <circle cx="36" cy="0" r="4"/><circle cx="25.5" cy="25.5" r="4"/>
+      <circle cx="0" cy="36" r="4"/><circle cx="-25.5" cy="25.5" r="4"/>
+      <circle cx="-36" cy="0" r="4"/><circle cx="-25.5" cy="-25.5" r="4"/>
+    </g>
+    <text x="0" y="122" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#1C0522" stroke="none" letter-spacing="1.5" opacity="0.62">FIG. B — DIE FACE SECTION</text>
+  </g>
+
+  <!-- Dimension lines & technical callouts -->
+  <g stroke="#1C0522" stroke-opacity="0.35" stroke-width="1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#1C0522">
+    <line x1="290" y1="440" x2="890" y2="440"/>
+    <line x1="290" y1="432" x2="290" y2="448"/>
+    <line x1="890" y1="432" x2="890" y2="448"/>
+    <rect x="520" y="426" width="140" height="24" fill="#F6F5F2" stroke="none"/>
+    <text x="590" y="443" text-anchor="middle" stroke="none" opacity="0.72" letter-spacing="1.2">6-ZONE BARREL</text>
+
+    <!-- Bottom technical labels -->
+    <text x="190" y="718" stroke="none" opacity="0.58" letter-spacing="1.4">01 / FEED</text>
+    <text x="480" y="718" stroke="none" opacity="0.58" letter-spacing="1.4">02 / TWIN-SCREW COMPOUNDING</text>
+    <text x="980" y="718" stroke="none" opacity="0.58" letter-spacing="1.4">03 / WATER BATH</text>
+    <text x="1220" y="718" stroke="none" opacity="0.58" letter-spacing="1.4">04 / GRANULATION</text>
+  </g>
+
+  <!-- Accent corner indicator -->
+  <rect x="88" y="794" width="6" height="96" fill="#FF5A0A"/>
+
+  <!-- Editorial caption footer -->
+  <g font-family="'Inter Tight', 'Inter', system-ui, sans-serif" fill="#1C0522">
+    <text x="114" y="828" font-size="26" font-weight="600" letter-spacing="-0.4">ISOMAX Masterbatches™ — Compounding Facility</text>
+    <text x="114" y="860" font-family="'Inter', system-ui, sans-serif" font-size="15" opacity="0.68">Khushkhera Units I &amp; II · 24,000 MTPA Twin-Screw Capacity · RSPTI Partner · Bhiwadi, Rajasthan</text>
+    <text x="114" y="886" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" opacity="0.48" letter-spacing="1.6">ARCHITECTURAL PLACEHOLDER · REPLACE WITH APPROVED PLANT PHOTOGRAPHY</text>
+  </g>
+  <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#1C0522" text-anchor="end">
+    <text x="1512" y="830" opacity="0.7" letter-spacing="1.5">24,000 MTPA</text>
+    <text x="1512" y="856" opacity="0.5" letter-spacing="1.4">ISO 9001:2015</text>
+    <text x="1512" y="882" opacity="0.5" letter-spacing="1.4">25 KG / 1,000 KG</text>
+  </g>
+</svg>
