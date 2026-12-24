@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://sudhirverma.in";
+const DEFAULT_SITE_URL = "https://sudhirverma.vercel.app";
 
 /**
  * Resolves the canonical site URL from NEXT_PUBLIC_SITE_URL,
