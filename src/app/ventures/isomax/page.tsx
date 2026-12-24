@@ -1,29 +1,57 @@
 import type { Metadata } from "next";
 import { IsomaxPageClient } from "@/components/pages/IsomaxPageClient";
+import { getIsomaxSchema } from "@/lib/schema";
+import { getSubpageJsonLd, safeJsonLd } from "@/lib/seo";
+
+const DESCRIPTION =
+  "AERB-authorized (DL-101166), ISO 13485:2016 nuclear medicine solutions serving 150+ hospitals: calibration sources, NEMA QA, gamma probes, PET/CT & disposal.";
 
 export const metadata: Metadata = {
   title: "ISOMAX — Isotope Imaging Pvt. Ltd.",
-  description:
-    "AERB-authorized (DL-101166), ISO 13485:2016-, CE-, and CDSCO-compliant nuclear medicine ecosystem serving 150+ hospital networks across PICORAD calibration sources (68 models), NEMA testing, Crystal GAGG wireless gamma probes, pre-owned PET/CT & SPECT/CT, turnkey relocations, and safe radioactive source disposal.",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/ventures/isomax",
   },
   openGraph: {
     title: "ISOMAX — Isotope Imaging Pvt. Ltd. | Sudhir Verma",
-    description:
-      "End-to-end nuclear medicine ecosystem serving 150+ hospital networks (53 named verified institutions) across India and global markets.",
+    description: DESCRIPTION,
     url: "/ventures/isomax",
     images: [
       {
-        url: "/assets/isomax/hero-medical-imaging.png",
-        width: 1024,
-        height: 409,
-        alt: "ISOMAX Nuclear Medicine & PET/CT Suite",
+        url: "/assets/custom/venture-isomax.jpg",
+        width: 1200,
+        height: 800,
+        alt: "ISOMAX Nuclear Medicine & Molecular Imaging",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ISOMAX — Isotope Imaging Pvt. Ltd. | Sudhir Verma",
+    description: DESCRIPTION,
+    images: ["/assets/custom/venture-isomax.jpg"],
   },
 };
 
 export default function IsomaxPage() {
-  return <IsomaxPageClient />;
+  const jsonLd = getSubpageJsonLd({
+    path: "/ventures/isomax",
+    title: "ISOMAX — Isotope Imaging Pvt. Ltd. | Sudhir Verma",
+    description: DESCRIPTION,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "ISOMAX Nuclear Medicine", path: "/ventures/isomax" },
+    ],
+    extraNodes: [getIsomaxSchema()],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
+      <IsomaxPageClient />
+    </>
+  );
 }

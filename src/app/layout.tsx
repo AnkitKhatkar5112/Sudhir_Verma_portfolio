@@ -16,6 +16,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ToastHost } from "@/components/ui/ToastHost";
 import { OverlayHost } from "@/components/interactive/OverlayHost";
 import { getPortfolioJsonLd, getSiteUrl } from "@/lib/schema";
+import { safeJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -62,29 +63,37 @@ export const metadata: Metadata = {
     template: "%s | Sudhir Verma",
   },
   description:
-    "Executive portfolio of Sudhir Verma — Founder & CEO of ISOMAX Group (Nuclear Medicine & Polymer Masterbatches), Founder of SIP Foundation (Science of Inner Peace), Biomedical Engineer & AERB-certified RSO.",
+    "Sudhir Verma — Founder & CEO of ISOMAX Group (Nuclear Medicine & Masterbatches), Founder of SIP Foundation, Biomedical Engineer & AERB-certified RSO in India.",
   alternates: {
     canonical: "/",
   },
+  authors: [{ name: "Sudhir Verma", url: siteUrl }],
+  creator: "Sudhir Verma",
+  publisher: "Sudhir Verma",
+  category: "Executive Portfolio",
   keywords: [
     "Sudhir Verma",
+    "Sudhir Verma ISOMAX",
+    "Sudhir Verma SIP Foundation",
     "ISOMAX",
-    "Isotope Imaging",
+    "Isotope Imaging Pvt Ltd",
     "ISOMAX Masterbatches",
     "SIP Foundation",
     "Science of Inner Peace",
     "Nuclear Medicine India",
-    "AERB RSO",
-    "PET/CT",
-    "Non-Woven Masterbatches",
+    "AERB Certified RSO",
+    "PET/CT SPECT/CT India",
+    "PICORAD Calibration Sources",
+    "Non-Woven Masterbatches Bhiwadi",
   ],
   icons: {
     icon: "/icon.svg",
     apple: "/assets/apple-icon.png",
   },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "en_IN",
+    alternateLocale: ["hi_IN"],
     url: siteUrl,
     siteName: "Sudhir Verma",
     title: "Sudhir Verma — ISOMAX Group & SIP Foundation",
@@ -101,7 +110,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sudhir Verma — Executive Portfolio",
+    title: "Sudhir Verma — ISOMAX Group & SIP Foundation",
     description:
       "Founder & CEO, ISOMAX Group | Founder, SIP Foundation | Biomedical Engineer & AERB-Certified RSO.",
     images: ["/assets/og-sudhir-verma.png"],
@@ -109,6 +118,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -143,7 +159,7 @@ export default function RootLayout({
       <body className="min-h-screen overflow-x-clip bg-[#000000] font-sans text-[#F4F4F4] antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
         />
         <ThemeProvider
           attribute="class"

@@ -105,7 +105,7 @@ export function VideoTheaterModal() {
     <AnimatePresence>
       {videoModal.open && activeVideo && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}

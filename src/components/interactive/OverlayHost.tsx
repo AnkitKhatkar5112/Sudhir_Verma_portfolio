@@ -46,7 +46,7 @@ function QuickContactModal() {
     <AnimatePresence>
       {contactModal.open && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[120] flex items-end justify-center p-0 sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -59,33 +59,30 @@ function QuickContactModal() {
             transition={{ duration: 0.25, ease: BUTTER_EASE }}
             onClick={closeContactModal}
             aria-hidden="true"
-            className="absolute inset-0 bg-[#070a14]/70 backdrop-blur-md"
+            className="absolute inset-0 bg-black/78 backdrop-blur-md"
           />
 
-          {/* Modal Sheet */}
+          {/* Modal Sheet (bottom sheet on mobile, centered card on sm+) */}
           <motion.div
             data-lenis-prevent
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            initial={{ opacity: 0, scale: 0.98, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            exit={{ opacity: 0, scale: 0.98, y: 18 }}
             transition={{ duration: 0.34, ease: BUTTER_EASE }}
-            className="relative z-10 flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-line bg-bg shadow-[0_32px_90px_-24px_rgba(0,0,0,0.55)]"
+            className="relative z-10 flex max-h-[92dvh] w-full max-w-[680px] flex-col overflow-hidden rounded-t-[24px] border border-[#26262B] bg-[#0D0D10] text-[#F4F4F4] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.75)] sm:max-h-[90vh] sm:rounded-[24px]"
           >
-            <header className="flex shrink-0 items-start justify-between gap-4 border-b border-line bg-bg-elevated px-5 py-4 sm:px-6">
-              <div>
-                <p className="font-mono text-[10px] tracking-[0.12em] text-ink-muted uppercase">
-                  {t("Sudhir Verma · Direct Desk", "सुधीर वर्मा · प्रत्यक्ष डेस्क")}
-                </p>
+            <header className="flex shrink-0 items-start justify-between gap-3 border-b border-[#26262B] bg-[#0D0D10] px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
+              <div className="min-w-0 flex-1">
                 <h2
                   id={titleId}
-                  className="mt-1 font-display text-lg font-semibold tracking-tight text-ink sm:text-xl"
+                  className="text-[18px] leading-[1.2] font-medium tracking-[-0.02em] text-[#FFFFFF] sm:text-[22px]"
                 >
                   {t(
                     UI_DICT.modals.quickContactTitle.en,
                     UI_DICT.modals.quickContactTitle.hi
                   )}
                 </h2>
-                <p className="mt-0.5 text-xs text-ink-muted">
+                <p className="mt-1 text-[13px] leading-[1.48] text-[#9E9EA6] sm:text-[13.5px]">
                   {t(
                     UI_DICT.modals.quickContactSubtitle.en,
                     UI_DICT.modals.quickContactSubtitle.hi
@@ -98,7 +95,7 @@ function QuickContactModal() {
                 type="button"
                 onClick={closeContactModal}
                 aria-label={t("Close contact dialog", "संपर्क संवाद बंद करें")}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-bg text-ink transition-colors hover:border-line-strong hover:bg-bg-subtle"
+                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#333333] bg-[#16161A] text-[#FFFFFF] transition-colors hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] sm:h-10 sm:w-10"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -106,7 +103,7 @@ function QuickContactModal() {
 
             <div
               data-lenis-prevent
-              className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6"
+              className="flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6"
             >
               <ContactRouter
                 key={`${contactModal.prefill?.gradeCode ?? ""}-${contactModal.prefill?.topic ?? ""}-${contactModal.prefill?.message ?? ""}`}
@@ -118,7 +115,7 @@ function QuickContactModal() {
                 prefillLdrPercent={contactModal.prefill?.ldrPercent}
                 onIntentChange={setContactIntent}
                 compact
-                className="border-0 bg-transparent p-0 sm:p-0"
+                className="rounded-none border-0 bg-transparent p-0 sm:p-0"
               />
             </div>
           </motion.div>

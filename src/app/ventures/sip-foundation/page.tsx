@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
 import { SipFoundationPageClient } from "@/components/pages/SipFoundationPageClient";
+import { getSipSchema } from "@/lib/schema";
+import { getSubpageJsonLd, safeJsonLd } from "@/lib/seo";
+
+const DESCRIPTION =
+  "Founded in 2024 in New Delhi by Sudhir Verma, SIP Foundation pairs Santmat wisdom and rational inquiry with meal Seva, medical camps, and youth mentorship.";
 
 export const metadata: Metadata = {
   title: "SIP Foundation — Science of Inner Peace",
-  description:
-    "Founded in 2024 in New Delhi by Sudhir Verma, SIP Foundation unites Santmat wisdom and Surat Shabad Yoga with rational inquiry, community meal seva, affordable medical camps, youth empowerment, and the @ScienceofInnerPeace video library.",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/ventures/sip-foundation",
   },
   openGraph: {
     title: "SIP Foundation — Science of Inner Peace | Sudhir Verma",
-    description:
-      "Peace Doesn't Come From Outside. It Begins Within. Explore core values, Santmat philosophy, 4 active initiatives, and 6 video discourses.",
+    description: DESCRIPTION,
     url: "/ventures/sip-foundation",
     images: [
       {
-        url: "/assets/sip/dawn-sanctuary.jpg",
-        width: 1376,
-        height: 768,
+        url: "/assets/custom/venture-sip.jpg",
+        width: 1200,
+        height: 800,
         alt: "SIP Foundation — Science of Inner Peace",
       },
     ],
@@ -25,12 +28,30 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SIP Foundation — Science of Inner Peace | Sudhir Verma",
-    description:
-      "Peace Doesn't Come From Outside. It Begins Within. Explore core values, Santmat philosophy, 4 active initiatives, and 6 video discourses.",
-    images: ["/assets/sip/dawn-sanctuary.jpg"],
+    description: DESCRIPTION,
+    images: ["/assets/custom/venture-sip.jpg"],
   },
 };
 
 export default function SipFoundationPage() {
-  return <SipFoundationPageClient />;
+  const jsonLd = getSubpageJsonLd({
+    path: "/ventures/sip-foundation",
+    title: "SIP Foundation — Science of Inner Peace | Sudhir Verma",
+    description: DESCRIPTION,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "SIP Foundation", path: "/ventures/sip-foundation" },
+    ],
+    extraNodes: [getSipSchema()],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
+      <SipFoundationPageClient />
+    </>
+  );
 }

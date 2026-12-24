@@ -177,7 +177,7 @@ export function PdfDeckDrawer() {
     <AnimatePresence>
       {pdfDrawer.open && (
         <div
-          className="fixed inset-0 z-[90] flex justify-end"
+          className="fixed inset-0 z-[120] flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   AlertCircle,
@@ -165,11 +165,6 @@ export function ContactRouter({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const activeMeta = useMemo(
-    () => INTENT_META.find((m) => m.id === intent) ?? INTENT_META[0],
-    [intent]
-  );
-
   const routingEmail = getEmailForIntent(intent);
   const routingCc = getCcForIntent(intent);
   const routingWhatsApp = getWhatsAppDisplayForIntent(intent);
@@ -303,37 +298,37 @@ export function ContactRouter({
   };
 
   const inputBase = cn(
-    "w-full rounded-xl border px-3.5 text-sm transition-colors focus:outline-none",
-    compact ? "h-10" : "h-11",
+    "w-full rounded-[14px] border px-3.5 text-[16px] transition-colors focus:outline-none sm:text-[14px]",
+    compact ? "h-11" : "h-12",
     isCinema
-      ? "border-line-cinema bg-white/[0.04] text-ink-cinema placeholder:text-ink-cinema-muted/60 focus:border-white/45"
-      : "border-line bg-bg text-ink placeholder:text-ink-muted/65 focus:border-ink"
+      ? "border-line-cinema bg-white/[0.04] text-ink-cinema placeholder:text-ink-cinema-muted/60 focus:border-white/55"
+      : "border-[#2A2A30] bg-[#0A0A0C] text-[#F4F4F4] placeholder:text-[#71717A] focus:border-[#FFFFFF]"
   );
 
   const labelBase = cn(
-    "mb-1.5 block font-mono text-[10px] tracking-[0.08em] uppercase",
-    isCinema ? "text-ink-cinema-muted" : "text-ink-muted"
+    "mb-1.5 block text-[12.5px] font-medium",
+    isCinema ? "text-ink-cinema-muted" : "text-[#A1A1AA]"
   );
 
   return (
     <div
       className={cn(
-        "rounded-2xl border",
+        "min-w-0 rounded-2xl border",
         compact ? "p-4 sm:p-5" : "p-5 sm:p-7",
         isCinema
           ? "border-line-cinema bg-white/[0.02] text-ink-cinema"
-          : "border-line bg-bg-elevated text-ink",
+          : "border-[#26262B] bg-[#0D0D10] text-[#F4F4F4]",
         className
       )}
     >
-      {/* Intent Selector Chips */}
+      {/* Intent Selector Pills */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className={labelBase}>
-            {t("1. Route Your Inquiry", "1. सही डेस्क चुनें")}
+            {t("Choose a desk", "सही डेस्क चुनें")}
           </span>
           {prefillGradeCode && intent === "polymer" && (
-            <span className="rounded-full border border-accent-mb/35 bg-accent-mb-soft px-2.5 py-0.5 font-mono text-[10px] text-[#B83200] dark:text-[#FF7433]">
+            <span className="rounded-full border border-[#3F3F46] bg-[#16161A] px-2.5 py-0.5 text-[11px] font-medium text-[#E5DBC7]">
               {prefillGradeCode}
               {prefillBatchKg ? ` · ${prefillBatchKg} kg` : ""}
               {prefillLdrPercent ? ` · ${prefillLdrPercent}%` : ""}
@@ -344,7 +339,7 @@ export function ContactRouter({
         <div
           role="radiogroup"
           aria-label={t("Inquiry intent", "पूछताछ का विषय")}
-          className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+          className="flex flex-wrap gap-2"
         >
           {INTENT_META.map((item) => {
             const active = intent === item.id;
@@ -357,94 +352,54 @@ export function ContactRouter({
                 aria-checked={active}
                 onClick={() => handleSelectIntent(item.id)}
                 className={cn(
-                  "flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-medium transition-all duration-200 ease-[var(--ease-butter)]",
+                  "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-[12.5px] leading-none font-medium whitespace-nowrap transition-colors duration-200 sm:px-4 sm:py-2.5 sm:text-[13px]",
                   active
-                    ? isCinema
-                      ? item.chipActiveCinema
-                      : item.chipActiveAuto
-                    : isCinema
-                      ? "border-line-cinema bg-white/[0.03] text-ink-cinema-muted hover:border-white/25 hover:text-ink-cinema"
-                      : "border-line bg-bg text-ink-muted hover:border-line-strong hover:text-ink"
+                    ? "border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]"
+                    : "border-[#2A2A30] bg-[#141418] text-[#D4D4D8] hover:border-[#52525B] hover:text-[#FFFFFF]"
                 )}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate">
-                  {t(item.shortLabelEn, item.shortLabelHi)}
-                </span>
+                <span>{t(item.shortLabelEn, item.shortLabelHi)}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Dynamic Routing Destination Card */}
+        {/* Dynamic Routing Destination Summary */}
         <motion.div
           key={intent}
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: BUTTER_EASE }}
-          className={cn(
-            "flex flex-col gap-2.5 rounded-xl border p-3.5 sm:flex-row sm:items-center sm:justify-between",
-            isCinema
-              ? activeMeta.badgeBorderCinema
-              : activeMeta.badgeBorderAuto
-          )}
+          className="flex flex-col gap-3 rounded-[16px] border border-[#26262B] bg-[#141418] p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4"
         >
-          <div className="min-w-0 space-y-0.5">
-            <p
-              className={cn(
-                "text-xs font-semibold",
-                isCinema
-                  ? activeMeta.accentTextCinema
-                  : activeMeta.accentTextAuto
-              )}
-            >
+          <div className="min-w-0 space-y-1">
+            <p className="text-[13.5px] font-medium text-[#FFFFFF]">
               {t(intentCopy.title.en, intentCopy.title.hi)}
             </p>
-            <p
-              className={cn(
-                "text-[11px] leading-relaxed",
-                isCinema ? "text-ink-cinema-muted" : "text-ink-muted"
-              )}
-            >
+            <p className="text-[12px] leading-[1.5] text-[#9E9EA6]">
               {t(intentCopy.description.en, intentCopy.description.hi)}
             </p>
             {intent === "sip" && (
-              <p
-                className={cn(
-                  "text-[10px] leading-snug opacity-95",
-                  isCinema
-                    ? "text-[#F6C96E]"
-                    : "text-[#7A4F08] dark:text-[#F6C96E]"
-                )}
-              >
+              <p className="text-[11.5px] leading-snug text-[#E5DBC7]">
                 {t(
-                  "Note: sipfoundation.org publishes no public email; email routes via the office fallback.",
-                  "सूचना: sipfoundation.org पर सार्वजनिक ईमेल सूचीबद्ध नहीं है; ईमेल कार्यालय फ़ॉलबैक पर जाता है।"
+                  "sipfoundation.org lists no public email; email routes via the office fallback.",
+                  "sipfoundation.org पर सार्वजनिक ईमेल सूचीबद्ध नहीं है; ईमेल कार्यालय फ़ॉलबैक पर जाता है।"
                 )}
               </p>
             )}
           </div>
 
-          <div
-            className={cn(
-              "flex shrink-0 flex-col gap-1 font-mono text-[11px]",
-              isCinema ? "text-ink-cinema" : "text-ink"
-            )}
-          >
+          <div className="flex min-w-0 shrink-0 flex-col gap-1.5 border-t border-[#26262B] pt-2.5 text-[12px] text-[#E4E4E7] sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4">
             <a
               href={`mailto:${routingEmail}`}
-              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-75"
+              className="inline-flex min-w-0 items-center gap-1.5 transition-opacity hover:opacity-75"
             >
-              <Mail className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
-              <span>{routingEmail}</span>
+              <Mail className="h-3.5 w-3.5 shrink-0 text-[#9E9EA6]" aria-hidden="true" />
+              <span className="break-all sm:break-normal">{routingEmail}</span>
             </a>
             {routingCc && (
-              <span
-                className={cn(
-                  "pl-4.5 text-[10px]",
-                  isCinema ? "text-ink-cinema-muted" : "text-ink-muted"
-                )}
-              >
+              <span className="pl-5 text-[11px] text-[#9E9EA6] break-all sm:break-normal">
                 CC: {routingCc}
               </span>
             )}
@@ -455,7 +410,7 @@ export function ContactRouter({
               className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-75"
             >
               <MessageCircle
-                className="h-3 w-3 shrink-0 opacity-70"
+                className="h-3.5 w-3.5 shrink-0 text-[#9E9EA6]"
                 aria-hidden="true"
               />
               <span>{routingWhatsApp}</span>
@@ -573,10 +528,10 @@ export function ContactRouter({
               UI_DICT.contactForm.messagePlaceholder.hi
             )}
             className={cn(
-              "w-full resize-y rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed transition-colors focus:outline-none",
+              "w-full resize-y rounded-[14px] border px-3.5 py-2.5 text-[16px] leading-relaxed transition-colors focus:outline-none sm:text-[14px]",
               isCinema
-                ? "border-line-cinema bg-white/[0.04] text-ink-cinema placeholder:text-ink-cinema-muted/60 focus:border-white/45"
-                : "border-line bg-bg text-ink placeholder:text-ink-muted/65 focus:border-ink"
+                ? "border-line-cinema bg-white/[0.04] text-ink-cinema placeholder:text-ink-cinema-muted/60 focus:border-white/55"
+                : "border-[#2A2A30] bg-[#0A0A0C] text-[#F4F4F4] placeholder:text-[#71717A] focus:border-[#FFFFFF]"
             )}
           />
         </div>
@@ -596,12 +551,7 @@ export function ContactRouter({
         <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
           <button
             type="submit"
-            className={cn(
-              "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-5 text-xs font-semibold tracking-wide whitespace-nowrap transition-all duration-200 sm:flex-none sm:text-[13px]",
-              isCinema
-                ? "bg-[#25D366] text-[#04140b] hover:opacity-90"
-                : activeMeta.buttonBgAuto
-            )}
+            className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FFFFFF] px-5 text-[13.5px] font-medium whitespace-nowrap text-[#000000] transition-opacity duration-200 hover:opacity-90 sm:w-auto"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             {t(
@@ -613,12 +563,7 @@ export function ContactRouter({
           <button
             type="button"
             onClick={handleMailto}
-            className={cn(
-              "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full border px-5 text-xs font-medium whitespace-nowrap transition-colors sm:flex-none sm:text-[13px]",
-              isCinema
-                ? "border-line-cinema bg-white/[0.06] text-ink-cinema hover:bg-white/[0.14]"
-                : "border-line-strong bg-bg text-ink hover:bg-bg-subtle"
-            )}
+            className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#333333] bg-transparent px-5 text-[13.5px] font-medium whitespace-nowrap text-[#F4F4F4] transition-colors hover:border-[#FFFFFF] sm:w-auto"
           >
             <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
             {t("Open Email Client", "ईमेल ऐप खोलें")}
@@ -627,16 +572,11 @@ export function ContactRouter({
           <button
             type="button"
             onClick={handleCopy}
-            className={cn(
-              "inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-xs font-medium whitespace-nowrap transition-colors sm:text-[13px]",
-              isCinema
-                ? "border-line-cinema bg-transparent text-ink-cinema-muted hover:border-white/30 hover:text-ink-cinema"
-                : "border-line bg-transparent text-ink-muted hover:border-line-strong hover:text-ink"
-            )}
+            className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#26262B] bg-transparent px-4 text-[13px] font-medium whitespace-nowrap text-[#A1A1AA] transition-colors hover:border-[#52525B] hover:text-[#FFFFFF] sm:w-auto"
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-emerald-500" aria-hidden="true" />
+                <Check className="h-4 w-4 text-[#5FB875]" aria-hidden="true" />
                 {t("Copied", "कॉपी हो गया")}
               </>
             ) : (

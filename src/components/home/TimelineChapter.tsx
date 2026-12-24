@@ -264,15 +264,15 @@ export function TimelineChapter() {
   return (
     <section
       id="career"
-      className="section-pad bg-[#F4F4F4] text-[#0A0A0A]"
+      className="bg-[#F4F4F4] py-14 text-[#0A0A0A] sm:py-20 md:py-[var(--section-space)]"
     >
       <div className="container-md">
         {/* Centered Header */}
-        <div className="mb-16 flex flex-col items-center gap-4 text-center md:mb-24">
-          <h2 className="dm-display-xl text-center text-[#0A0A0A]">
+        <div className="mb-10 flex flex-col items-center gap-2.5 text-center sm:mb-14 md:mb-24 md:gap-4">
+          <h2 className="text-center text-[2.6rem] leading-[1.0] font-normal tracking-[-0.03em] text-[#0A0A0A] sm:text-[3.5rem] md:text-[clamp(4.5rem,9.45vw,136px)] md:tracking-[-0.0295em]">
             {t("Journey", "यात्रा")}
           </h2>
-          <p className="max-w-[540px] text-[16px] leading-[1.66] text-[#52525B]">
+          <p className="max-w-[540px] text-[14px] leading-[1.58] text-[#52525B] sm:text-[15.5px] md:text-[16px] md:leading-[1.66]">
             {t(
               "Sixteen years spanning diagnostic imaging engineering, multi-sector entrepreneurship, and humanitarian work (2005 — 2026).",
               "डायग्नोस्टिक इमेजिंग इंजीनियरिंग, बहु-क्षेत्रीय उद्यमिता और समाज सेवा के सोलह वर्षों की यात्रा (2005 — 2026)।"
@@ -285,16 +285,16 @@ export function TimelineChapter() {
           {/* Static rail track (left on mobile, centered on desktop) */}
           <div
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-[19px] w-[1.5px] bg-[#D4D4D8] md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-0 bottom-0 left-[9px] w-[1.5px] bg-[#D4D4D8] md:left-1/2 md:-translate-x-1/2"
           />
           {/* Scroll-driven active spine */}
           <div
             ref={progressLineRef}
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-[19px] w-[2px] origin-top bg-[#0A0A0A] md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-0 bottom-0 left-[9px] w-[2px] origin-top bg-[#0A0A0A] md:left-1/2 md:-translate-x-1/2"
           />
 
-          <div className="flex flex-col gap-10 md:gap-14">
+          <div className="flex flex-col gap-3.5 sm:gap-6 md:gap-14">
             {CAREER_ROLES.map((item, idx) => {
               const isLeft = idx % 2 === 0;
               const isOpen = openRole === item.id;
@@ -310,10 +310,10 @@ export function TimelineChapter() {
                   {/* Node Dot on Spine */}
                   <span
                     aria-hidden="true"
-                    className="absolute top-7 left-[19px] z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full bg-[#F4F4F4] ring-4 ring-[#F4F4F4] md:left-1/2"
+                    className="absolute top-[22px] left-[9px] z-10 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full bg-[#F4F4F4] ring-[3px] ring-[#F4F4F4] md:top-7 md:left-1/2 md:h-5 md:w-5 md:ring-4"
                   >
                     <span
-                      className="h-2.5 w-2.5 rounded-full transition-transform duration-300"
+                      className="h-2 w-2 rounded-full transition-transform duration-300 md:h-2.5 md:w-2.5"
                       style={{
                         backgroundColor: item.dotColor,
                         transform: isOpen ? "scale(1.3)" : "scale(1)",
@@ -344,13 +344,13 @@ export function TimelineChapter() {
                   {/* Timeline Milestone Card */}
                   <div
                     className={cn(
-                      "pl-12 md:pl-0",
+                      "pl-7 sm:pl-10 md:pl-0",
                       isLeft ? "md:order-1 md:pr-8" : "md:order-2 md:pl-8"
                     )}
                   >
                     <article
                       className={cn(
-                        "rounded-[20px] border bg-[#FFFFFF] p-6 transition-colors duration-300 sm:p-8",
+                        "rounded-[16px] border bg-[#FFFFFF] p-4 transition-colors duration-300 sm:p-6 md:rounded-[20px] md:p-8",
                         isOpen ? "border-[#0A0A0A]/25" : "border-[#E4E4E7] hover:border-[#C5C5C5]"
                       )}
                     >
@@ -358,36 +358,36 @@ export function TimelineChapter() {
                         type="button"
                         onClick={() => setOpenRole(isOpen ? "" : item.id)}
                         aria-expanded={isOpen}
-                        className="flex w-full cursor-pointer items-start justify-between gap-4 text-left"
+                        className="flex w-full cursor-pointer items-start justify-between gap-3 text-left md:gap-4"
                       >
-                        <div className="flex flex-col gap-1.5">
-                          <div className="flex flex-wrap items-center gap-2 md:hidden">
-                            <span className="text-[14px] font-medium text-[#0A0A0A] tabular-nums">
+                        <div className="flex flex-col gap-1 md:gap-1.5">
+                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 md:hidden">
+                            <span className="text-[12px] font-medium text-[#0A0A0A] tabular-nums sm:text-[13px]">
                               {item.period}
                             </span>
-                            <span className="text-[13px] text-[#71717A]">
+                            <span className="text-[12px] text-[#71717A]">
                               · {item.location}
                             </span>
                           </div>
 
-                          <h3 className="text-[22px] leading-[1.2] font-medium tracking-[-0.02em] text-[#0A0A0A] sm:text-[25px]">
+                          <h3 className="text-[17px] leading-[1.24] font-medium tracking-[-0.02em] text-[#0A0A0A] sm:text-[21px] md:text-[25px] md:leading-[1.2]">
                             {t(item.roleEn, item.roleHi)}
                           </h3>
 
-                          <p className="text-[15px] text-[#52525B]">
+                          <p className="text-[13px] leading-snug text-[#52525B] sm:text-[14.5px] md:text-[15px]">
                             {item.org}
                           </p>
                         </div>
 
                         <span
                           className={cn(
-                            "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4D4D8] text-[#0A0A0A] transition-transform duration-500 ease-[var(--ease-osmo)]",
+                            "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#D4D4D8] text-[#0A0A0A] transition-transform duration-500 ease-[var(--ease-osmo)] sm:h-8 sm:w-8 md:h-9 md:w-9",
                             isOpen
                               ? "rotate-45 border-[#0A0A0A] bg-[#0A0A0A] text-[#FFFFFF]"
                               : "bg-[#F4F4F4]"
                           )}
                         >
-                          <Plus className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                          <Plus className="h-3.5 w-3.5 md:h-4 md:w-4" strokeWidth={1.5} aria-hidden="true" />
                         </span>
                       </button>
 
@@ -395,22 +395,22 @@ export function TimelineChapter() {
                         className={cn(
                           "grid transition-all duration-500 ease-[var(--ease-osmo)]",
                           isOpen
-                            ? "grid-rows-[1fr] pt-5 opacity-100"
+                            ? "grid-rows-[1fr] pt-3.5 opacity-100 md:pt-5"
                             : "grid-rows-[0fr] opacity-0"
                         )}
                       >
                         <div className="overflow-hidden">
-                          <p className="border-t border-[#E4E4E7] pt-5 text-[15px] leading-[1.66] text-[#3F3F46]">
+                          <p className="border-t border-[#E4E4E7] pt-3.5 text-[13.5px] leading-[1.58] text-[#3F3F46] md:pt-5 md:text-[15px] md:leading-[1.66]">
                             {t(item.summaryEn, item.summaryHi)}
                           </p>
-                          <ul className="mt-4 flex flex-col gap-2">
+                          <ul className="mt-3 flex flex-col gap-1.5 md:mt-4 md:gap-2">
                             {(t(
                               item.highlightsEn.join("|||"),
                               item.highlightsHi.join("|||")
                             )).split("|||").map((line) => (
                               <li
                                 key={line}
-                                className="flex items-start gap-2.5 text-[14px] leading-snug text-[#52525B]"
+                                className="flex items-start gap-2 text-[12.5px] leading-snug text-[#52525B] md:gap-2.5 md:text-[14px]"
                               >
                                 <span
                                   aria-hidden="true"
@@ -432,28 +432,28 @@ export function TimelineChapter() {
         </div>
 
         {/* Education & Licensing Dot-Track Sub-Timeline */}
-        <div className="mt-24 border-t border-[#C5C5C5] pt-16">
-          <h3 className="mb-10 text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[#0A0A0A]">
+        <div className="mt-12 border-t border-[#C5C5C5] pt-9 sm:mt-16 sm:pt-12 md:mt-24 md:pt-16">
+          <h3 className="mb-5 text-[clamp(1.45rem,3vw,2.5rem)] leading-[1.1] font-normal tracking-[-0.025em] text-[#0A0A0A] sm:mb-7 md:mb-10">
             {t("Education & Credentials", "शिक्षा एवं प्रमाणन")}
           </h3>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:gap-3.5 md:gap-4 lg:grid-cols-4">
             {CREDENTIALS.map((cred) => (
               <div
                 key={`${cred.org}-${cred.title}`}
-                className="flex flex-col justify-between gap-4 rounded-[18px] border border-[#E4E4E7] bg-[#FFFFFF] p-6 transition-colors duration-300 hover:border-[#0A0A0A]/25"
+                className="flex flex-col justify-between gap-2 rounded-[14px] border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 transition-colors duration-300 hover:border-[#0A0A0A]/25 sm:p-5 md:gap-4 md:rounded-[18px] md:p-6"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[14px] font-medium text-[#0F3D4C] tabular-nums">
+                  <span className="text-[12px] font-medium text-[#0F3D4C] tabular-nums sm:text-[13px] md:text-[14px]">
                     {cred.year}
                   </span>
                   <span className="h-1.5 w-1.5 rounded-full bg-[#C5C5C5]" aria-hidden="true" />
                 </div>
-                <div className="flex flex-col gap-1">
-                  <p className="text-[15.5px] leading-snug font-medium text-[#0A0A0A]">
+                <div className="flex flex-col gap-0.5 md:gap-1">
+                  <p className="text-[13px] leading-[1.32] font-medium text-[#0A0A0A] sm:text-[14.5px] md:text-[15.5px] md:leading-snug">
                     {cred.title}
                   </p>
-                  <p className="text-[13.5px] text-[#52525B]">{cred.org}</p>
+                  <p className="text-[12px] leading-snug text-[#52525B] sm:text-[13px] md:text-[13.5px]">{cred.org}</p>
                 </div>
               </div>
             ))}
@@ -465,39 +465,39 @@ export function TimelineChapter() {
           ref={quoteBoxRef}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="mt-20 rounded-[20px] bg-[#FFFFFF] p-8 sm:p-12 lg:p-16"
+          className="mt-10 rounded-[16px] bg-[#FFFFFF] p-5 sm:mt-14 sm:p-9 md:mt-20 md:rounded-[20px] md:p-12 lg:p-16"
         >
-          <div className="mb-10 flex items-center justify-end gap-3 border-b border-[#E4E4E7] pb-5">
-            <span className="text-[14px] font-light text-[#52525B] tabular-nums">
+          <div className="mb-5 flex items-center justify-end gap-2.5 border-b border-[#E4E4E7] pb-3.5 md:mb-10 md:gap-3 md:pb-5">
+            <span className="text-[12.5px] font-light text-[#52525B] tabular-nums md:text-[14px]">
               {quoteIdx + 1} / {QUOTES.length}
             </span>
             <button
               type="button"
               onClick={() => setQuoteIdx((prev) => (prev - 1 + QUOTES.length) % QUOTES.length)}
               aria-label={t("Previous quote", "पिछला उद्धरण")}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C5C5C5] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C5C5C5] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] md:h-10 md:w-10"
             >
-              <ArrowLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5 md:h-4 md:w-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => setQuoteIdx((prev) => (prev + 1) % QUOTES.length)}
               aria-label={t("Next quote", "अगला उद्धरण")}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C5C5C5] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#C5C5C5] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] md:h-10 md:w-10"
             >
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5 md:h-4 md:w-4" strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 
-          <blockquote className="min-h-[160px]">
-            <p className="dm-pull-quote max-w-[820px] text-[#0A0A0A]">
+          <blockquote className="min-h-[104px] md:min-h-[160px]">
+            <p className="max-w-[820px] text-[1.08rem] leading-[1.32] font-normal tracking-[-0.02em] text-[#0A0A0A] sm:text-[1.35rem] md:text-[clamp(1.5rem,2.35vw,34px)] md:leading-[1.25]">
               “{activeQuote.quote}”
             </p>
-            <footer className="mt-8 flex flex-col gap-0.5">
-              <span className="text-[16px] font-medium text-[#0A0A0A]">
+            <footer className="mt-5 flex flex-col gap-0.5 md:mt-8">
+              <span className="text-[14.5px] font-medium text-[#0A0A0A] md:text-[16px]">
                 {activeQuote.author}
               </span>
-              <span className="text-[14px] text-[#52525B]">
+              <span className="text-[12.5px] text-[#52525B] md:text-[14px]">
                 {activeQuote.meta}
               </span>
             </footer>

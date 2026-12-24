@@ -1,36 +1,57 @@
 import type { Metadata } from "next";
 import { MasterbatchesPageClient } from "@/components/pages/MasterbatchesPageClient";
+import { getMasterbatchesSchema } from "@/lib/schema";
+import { getSubpageJsonLd, safeJsonLd } from "@/lib/seo";
+
+const DESCRIPTION =
+  "24,000 MTPA polymer and non-woven fabric masterbatches in Bhiwadi with RSPTI (ISO 9001:2015). Medical non-wovens, UV films, bio-polymers & LDR batch guide.";
 
 export const metadata: Metadata = {
   title: "ISOMAX Masterbatches™ — 24,000 MTPA Polymer Solutions",
-  description:
-    "24,000 MTPA twin-screw polymer and non-woven fabric masterbatch venture in Bhiwadi, Rajasthan in partnership with R.S. PolyTech India (RSPTI, ISO 9001:2015). Interactive 10-grade finder, live LDR batch calculator, 8 categories, 5 non-woven sectors, and export packaging specifications.",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/ventures/masterbatches",
   },
   openGraph: {
     title: "ISOMAX Masterbatches™ | Sudhir Verma",
-    description:
-      "Innovating polymer and non-woven masterbatch solutions across 24,000 MTPA capacity in North India with live LDR dosage calculator.",
+    description: DESCRIPTION,
     url: "/ventures/masterbatches",
     images: [
       {
-        url: "/assets/og-sudhir-verma.png",
+        url: "/assets/custom/venture-masterbatches.jpg",
         width: 1200,
-        height: 630,
-        alt: "ISOMAX Masterbatches™ — Sudhir Verma",
+        height: 800,
+        alt: "ISOMAX Masterbatches™ — Polymer Granules & Non-Woven Fabric",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ISOMAX Masterbatches™ | Sudhir Verma",
-    description:
-      "Innovating polymer and non-woven masterbatch solutions across 24,000 MTPA capacity in North India with live LDR dosage calculator.",
-    images: ["/assets/og-sudhir-verma.png"],
+    description: DESCRIPTION,
+    images: ["/assets/custom/venture-masterbatches.jpg"],
   },
 };
 
 export default function MasterbatchesPage() {
-  return <MasterbatchesPageClient />;
+  const jsonLd = getSubpageJsonLd({
+    path: "/ventures/masterbatches",
+    title: "ISOMAX Masterbatches™ | Sudhir Verma",
+    description: DESCRIPTION,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "ISOMAX Masterbatches™", path: "/ventures/masterbatches" },
+    ],
+    extraNodes: [getMasterbatchesSchema()],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+      />
+      <MasterbatchesPageClient />
+    </>
+  );
 }
